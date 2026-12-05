@@ -5,6 +5,13 @@
 > this repo's record has since retracted or never held (see `docs/WP_H_AUTO_RESEARCH_TRIAGE.md`).
 > This file now tracks the **scientific program's** live task state. One item = one truth.
 
+## 🔁 K3_CRITERIA mirror re-sync, 2026-12-05
+
+- **`K3_CRITERIA.md` re-synced** byte for byte to K3-DarkMatter `b320b3d` (sha256 `86aca72c…`). The change is AM-10 (D44′, T0's own
+  decision, K3 PR #105): the C6 selector is widened across the Tier-A register. X₃ (cooper_s7, D = −3) is selected, and X₄ (cooper_s10,
+  D = −4) is its paired control arm. It is a selector rule, not a score.
+- This copy is a mirror, not an authority. Nothing in this repository is re-scored by it, and no observable is attached to X₃ or X₄.
+
 ## 🔧 Corrections and re-sync, 2026-10-10 (dated; earlier text left as written)
 
 - **`iminuit` was never missing.** The 2026-10-08 notes (this file, release v5.13.0, K3 TODO) say the host lacked `iminuit` and that
