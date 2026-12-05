@@ -53,6 +53,9 @@ the thresholds remain SKELETON and §7 still blocks v1.0.
 >   `Tests/CooperSequences.lean`) and both are two-model `SYM2_SYMBOLIC`. Cleared to advance
 >   into Stream 2's C3b (Shioda–Inose) ranking. **Final selection *between* s7 and s10 is D4
 >   (Stream 2 / C3b + C1/C2), pending Xavier's physics evaluation — NOT decided here.**
+>   *Dated note, 2026-12-04 (AM-10, T0 D44′):* the program's working object is now named by a cross-family selector
+>   rule (C6, AM-10): cooper_s7's pick, with cooper_s10's pick as its paired control arm. The register itself (this
+>   freeze: the candidate set and the tiers) is unchanged; cooper_s10 stays in `TIER_A_POOL`.
 > - **`TIER_B_QUARANTINE` = {K-s18}** — represented by sourced params + recurrence-validated
 >   goldens only; its p.3 closed-form transcription disagreed with the recurrence at n=3
 >   (ℕ-truncation / signed-binomial edge). Held out of the Tier-A pool until Fable + Deep Think
@@ -186,6 +189,9 @@ Template per criterion: **Definition** (mathematically exact) · **Checking proc
   is forced, and the binary-form and modular sides agree by Shioda–Inose; not **complete** beyond
   the discriminants a certificate lists, since CM points are dense on the curve; not **physical** —
   no member maps to any observable (F5b, ledger item 4).
+  *Dated note, 2026-12-04:* the "not a ranking" clause is narrowed by AM-10 below, by T0's own text (D44′): one
+  ordering by `|D|` across the Tier-A register is adopted, for the selector only. The other three clauses (not
+  corroboration, not complete, not physical) stand unchanged.
 - **Selector clause — *added 2026-09-27 (AM-6); T0 D9′*.** C6 lists the candidate members of a family.
   Naming one of them "the" K3 of the program requires a **named extremised quantity** — e.g. minimal
   |disc T|, minimal lattice height of the algebraic class, the fixed point of a named involution —
@@ -216,6 +222,43 @@ Template per criterion: **Definition** (mathematically exact) · **Checking proc
     cooper_s10; no promotion of the s10 lattice certificate (still DRAFT, D6′); no physical reading —
     the selected point maps to no observable (ledger item 4); not corroboration of anything; the choice
     is reversible by one T0 sentence, same as every other ruling in this repo's decision log.
+    *Dated note, 2026-12-04:* "no ranking of cooper_s7 over cooper_s10" is superseded by AM-10 for the selector
+    only. Everything else in this list stands.
+- **Selector widened across the Tier-A register — *added 2026-12-04 (AM-10); T0 decision D44′*.**
+  - **Motivation.** The owner's memo of 2026-12-02 (§1 bis) retains the attractor selector, with X₃ as the
+    program's object and X₄ as the control arm. `briefs/STREAM2_DEC2026_ATTRACTOR_SELECTOR_RECONCILIATION_2026_12_04.md`
+    found the cross-family part barred by this section and ledger items 8, 9 and 13, and asked for a text. T0
+    answered, verbatim: *"va pour B considerant notre nouvelle capacite de tester plus avec notre boucle"*.
+    Record: `briefs/T0_DECISIONS_2026_12_04_STREAM2.md`.
+  - **Rule.** The C6 selector is **minimal `|disc T|` across the Tier-A register** (§1, `TIER_A_POOL` = {K-s7,
+    K-s10}; K-s18 stays quarantined and is outside it). Each family's minimum is AM-8's, computed and verified
+    unique on its modular curve as above. The family with the smallest minimum gives the **selected** surface, and
+    the family with the next minimum gives the **paired control arm**. A tie selects nothing.
+  - **cooper_s7 → selected: `T = A₂` (reduced form `(1,1,1)`), `D = −3`, at `z = ∞`** (X₃, per
+    `SELECTED_K3_IDENTIFICATION.json`).
+  - **cooper_s10 → control arm: `T = ⟨2⟩⊕⟨2⟩` (reduced form `(1,0,1)`), `D = −4`, at `z = ∞`** (X₄). It is run
+    beside X₃ with the same protocol on every computation that uses the selected surface. It is a control, not a
+    co-candidate, and it is not removed from the register.
+  - **Listed beside it (AM-6), each read from a confirmed audit clause or recomputed:**
+    - SEL-N (minimal `|v²|`) ties in cooper_s7 at `D = −7` and `D = −28`;
+    - the Fricke involution W₇ gives two surfaces, `D = −28` and `D = −7` (F8);
+    - W₁₀ gives `D = −40` (F9);
+    - the lattice-height pick is ⟨2⟩⊕⟨2⟩ in cooper_s10, as named in AM-6 (F11 confirms that lattice at s10's z = ∞).
+  - **Verified by** `checkers/check_C6_selector_crossfamily.py` → `data/certificates/C6_CROSSFAMILY_SELECTOR.json`
+    (controls: `checkers/test_C6_selector_crossfamily_controls.py`). That certificate lists, in band, every earlier
+    certificate whose `not_claimed` or `status` excludes a ranking of the two families; those records are dated and are not
+    rewritten.
+  - **What AM-10 does not do:**
+    - it is not a score and not a ranking run: §4 and D31′ are unchanged, and no ranking run is permitted before
+      v1.0;
+    - it changes no register entry (D5);
+    - it gives no physical reading, since the selected surface maps to no observable (ledger item 4, F5b). The
+      memo's "the charges fix the geometry" is Tier C;
+    - it is not corroboration: the attractor mechanism (LeanMaster `smallest_black_hole`) and SEL-D minimise the
+      same |D|;
+    - it does not freeze `SELECTOR.md`: the fallback's failure criterion and the arm template are still
+      `TBD-AT-FREEZE`.
+  - Reversible by one T0 sentence. Reverting restores AM-8 alone.
 - **Tier:** B. **Scoring:** none — see §4.
 
 ### T1 — Modular coordinate — *added 2026-09-21 (AM-4); consistency gate, never scored*
@@ -280,6 +323,8 @@ Template per criterion: **Definition** (mathematically exact) · **Checking proc
   Before the v1.0 freeze no ranking run is permitted (§6 table); C4 and C5 have no checkers, and C4's
   requirements await the blocked EFT matching. Any score definable today reduces to the hard-gate vector,
   on which cooper_s7 and cooper_s10 both pass, and ledger items 8/9 bar a cross-family ordering in any case.
+  *Dated note, 2026-12-04:* AM-10 (C6) adopts one cross-family ordering by `|D|`, as a selector rule. It is not a
+  score: C6 still contributes no term, the score formula stays TBD-AT-FREEZE, and no ranking run is permitted.
 - Soft criteria (margin-scored): C4, C5 — weights TBD-AT-FREEZE, fixed before any ranking run, hash-pinned with this file.
 - Score formula: TBD-AT-FREEZE (proposed: lexicographic — hard criteria as gates, then weighted soft margins). AutoEvolve may not modify weights at runtime.
 
@@ -341,6 +386,7 @@ Identity: each row's refs entry is the unique `refs/recurrences_v1.json` entry w
 | v0.1d | 2026-09-27 | AM-6 (T0 D9′): C6 selector clause; AM-7: C3 checker path corrected to `check_C3b_symsqrt.py`; §7 selector item; §5 table generated by `scripts/render_status_table.py` | n/a (no ranking run yet) |
 | v0.1e | 2026-09-28 | AM-8 (T0, `AskUserQuestion` choice "SEL-D"): C6 selector adopted — minimal `\|disc T\|` per family, narrows D7′'s "no minimum-\|D\| rule" to cross-family only; §7 selector item satisfied | n/a (no ranking run yet) |
 | v0.1f | 2026-10-08 | AM-9 (D30′, taken on T0's behalf on T0's instruction "start T3"): T3 becomes a hard gate (failed certificate ⇒ F1; absent ⇒ no failure); its stated limits kept. D31′: scoring considered and not adopted (pre-freeze; no soft checkers; s7/s10 tie on the hard gates) | n/a (no ranking run exists); removes no current candidate |
+| v0.1g | 2026-12-04 | AM-10 (T0 D44′, T0's own sentence): C6 selector widened to minimal `\|disc T\|` across the Tier-A register — cooper_s7's X₃ selected, cooper_s10's X₄ its paired control arm; dated notes on §1 (D4), C6 "not a ranking", AM-8 and §4; checker `check_C6_selector_crossfamily.py` | n/a (no ranking run yet) |
 | v1.0 | (freeze) | Full criteria: all TBD-AT-FREEZE resolved with citations; §7 checklist signed | — |
 
 ---
@@ -352,7 +398,7 @@ Identity: each row's refs entry is the unique `refs/recurrences_v1.json` entry w
 - [ ] C4 requirements derived from the EFT-matching draft (not reverse-engineered from candidates).
 - [ ] Two-model sign-off (Fable 5 + Deep Think, independent readings) + Xavier signature.
 - [ ] Hash pinned in all three repos.
-- [x] Selector named (C6 selector clause, AM-6): AM-8, 2026-09-28 — minimal `|disc T|` per family.
+- [x] Selector named (C6 selector clause, AM-6): AM-8, 2026-09-28 — minimal `|disc T|` per family; widened by AM-10, 2026-12-04 — across the Tier-A register (X₃ selected, X₄ control arm).
 
 ---
 
