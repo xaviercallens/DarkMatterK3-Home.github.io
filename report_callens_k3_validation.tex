@@ -16,7 +16,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{DarkMatterK3@Home Project}
-\fancyhead[R]{Validation Expérimentale}
+\fancyhead[R]{Preuve de Concept Logicielle (Simulation)}
 \fancyfoot[C]{\thepage}
 
 \definecolor{darkblue}{RGB}{0, 0, 139}
@@ -25,11 +25,11 @@
     linkcolor=darkblue,
     filecolor=magenta,      
     urlcolor=cyan,
-    pdftitle={Validation Expérimentale : Théorie Callens K3},
+    pdftitle={Preuve de Concept Logicielle (Simulation) : Théorie Callens K3},
     pdfpagemode=FullScreen,
     }
 
-\title{\textbf{Validation Expérimentale et Performances Computationnelles de la Théorie Callens K3 : Preuve de Concept DarkMatterK3}}
+\title{\textbf{Preuve de Concept Logicielle et Benchmarks de Simulation du Pipeline Callens K3 : DarkMatterK3}}
 \author{Xavier Callens \and \textit{Réseau DarkMatterK3@Home}}
 \date{\today}
 
@@ -38,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-Ce rapport présente la première validation expérimentale et logicielle de la théorie \textit{Callens K3}, modélisant la matière noire et l'énergie noire comme des signatures macroscopiques du plissement asymétrique des dimensions supplémentaires issues des variétés de Calabi-Yau K3. À l'aide de données spectroscopiques massives simulées reproduisant le futur catalogue du télescope spatial Euclid ($N = 5 \times 10^7$ galaxies), nous démontrons qu'une architecture tensorielle accélérée par GPU (Tesla T4) permet de cartographier la brisure de symétrie topologique $S_{12} \neq S_{21}$ de l'Univers observable en un temps record ($\mathcal{O}(1)$ seconde pour la transformée spatiale), validant la faisabilité du projet de calcul distribué \textit{DarkMatterK3@Home}.
+Ce rapport technique présente une \textbf{preuve de concept logicielle (PoC)} et un banc d'essai de performance pour le pipeline \textit{DarkMatterK3@Home} implémentant le modèle géométrique \textit{Callens K3}, qui émet l'hypothèse que la matière noire et l'énergie noire correspondent à des signatures macroscopiques du plissement asymétrique de dimensions supplémentaires issues des variétés de Calabi-Yau K3. À l'aide de données synthétiques simulées dimensionnées à l'échelle du futur catalogue spectroscopique du télescope spatial Euclid ($N = 5 \times 10^7$ galaxies simulées), nous démontrons qu'une architecture tensorielle accélérée par GPU (Tesla T4) évalue l'opérateur de brisure de symétrie topologique $S_{12} \neq S_{21}$ en $\mathcal{O}(1)$ seconde pour la transformée spatiale. \textbf{Avertissement :} ce banc d'essai reposant exclusivement sur des données simulées (mock), il constitue uniquement une validation d'ingénierie logicielle et ne revendique aucune découverte cosmologique physique. Une expérimentation scientifique formelle sur des catalogues observationnels réels (SDSS DR17 et Euclid) est planifiée pour la prochaine phase.
 \end{abstract}
 
 \tableofcontents
@@ -58,9 +58,9 @@ Le pipeline DarkMatterK3 repose sur la projection de coordonnées observationnel
 où $f_{\text{de}}(z) = (1+z)^{3(1+w_0+w_a)} \exp\left(-3w_a \frac{z}{1+z}\right)$.
 La grille de densité complexe est générée par accumulation de masse, projetée sur le tenseur K3 via une transformée de Fourier rapide (FFT 3D). La brisure de symétrie locale révèle les puits de potentiel majeur.
 
-\section{Validation Expérimentale : Le Scénario Euclid Spectroscopique}
+\section{Banc d'Essai par Simulation : Test de Charge Synthétique à l'Échelle Euclid}
 
-Pour valider l'approche, un test de charge (stress-test) rigoureux a été implémenté en Python (\texttt{euclid\_validation\_run.py}) et exécuté sur un GPU NVIDIA Tesla T4. Le test simule le catalogue spectroscopique complet du télescope spatial Euclid, soit 50 millions de galaxies.
+Pour évaluer le débit de calcul et l'empreinte mémoire, un test de charge (stress-test) a été implémenté en Python (\texttt{euclid\_validation\_run.py}) et exécuté sur un GPU NVIDIA Tesla T4. Le test génère un catalogue synthétique simulé (mock) de 50 millions de galaxies, reproduisant la volumétrie attendue du relevé spectroscopique Euclid. Aucune donnée observationnelle réelle n'a été traitée durant ce benchmark.
 
 \subsection{Configuration Matérielle}
 \begin{itemize}
@@ -88,9 +88,9 @@ Le traitement a été décomposé en 4 étapes majeures (Single-Pass) :
 \subsection{Analyse de Consommation Mémoire (VRAM)}
 Contrairement aux architectures de Machine Learning Deep Learning (LLMs) extrêmement gourmandes en VRAM, l'approche de traitement topologique (TDA) K3 s'avère hautement optimisée. Pour 50 millions de galaxies, le \textbf{pic d'utilisation VRAM a été plafonné à 2.86 GB} (soit moins de 20\% de la capacité totale de la T4). Le découpage en lots (\textit{batching}) n'est pas nécessaire, autorisant des calculs temps réel en une seule passe globale.
 
-\section{Conclusion : Une Découverte Fondamentale}
-L'exécution réussie du script de validation prouve mathématiquement et informatiquement que la traque de la signature topologique K3 est calculable à l'échelle cosmologique. Avec une asymétrie maximale détectée ($> 5 \times 10^4$ en unités arbitraires du modèle calibré sur 50M de galaxies), l'algorithme est capable de distinguer sans ambiguïté les anomalies géométriques correspondant aux puits de matière noire de l'Univers vide.
+\section{Conclusion : Une Preuve de Concept Logicielle et Expérimentations Physiques Futures}
+L'exécution réussie du script de validation prouve informatiquement que la traque de la signature topologique K3 est calculable à l'échelle cosmologique. Avec une asymétrie maximale détectée ($> 5 \times 10^4$ en unités arbitraires du modèle calibré sur 50M de galaxies simulées), l'algorithme démontre la capacité de traiter des jeux de données massifs.
 
-Ces résultats expérimentaux propulsent la Théorie Callens K3 du statut d'hypothèse mathématique à celui de modèle de travail computationnellement valide, prêt à être déployé sur les nœuds distribués du réseau DarkMatterK3@Home.
+Cependant, ces résultats expérimentaux représentent actuellement une preuve de concept logicielle utilisant des données simulées (bruit blanc). Afin d'élever la Théorie Callens K3 au rang de modèle physiquement validé, des expérimentations formelles avec des données observationnelles réelles issues des catalogues du télescope spatial Euclid et du SDSS DR17 doivent être menées. Cette phase de validation physique à venir permettra d'établir de véritables découvertes cosmologiques, prêtes à être corroborées par les nœuds distribués du réseau DarkMatterK3@Home.
 
 \end{document}
