@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkMatterK3@Home — Comprendre le projet en termes simples</title>
+    <meta name="description" content="Guide de vulgarisation scientifique de DarkMatterK3@Home : surfaces K3, matière noire, preuves formelles Lean 4 et transparence épistémique (Tier A / B / C).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #070b16;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(17, 26, 46, 0.85);
+            --border: rgba(148, 163, 184, 0.18);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --cyan: #22d3ee;
+            --gold: #fbbf24;
+            --emerald: #34d399;
+            --rose: #fb7185;
+            --violet: #a78bfa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.12), transparent 40%),
+                var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--cyan);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(7, 11, 22, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .topbar-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            color: #fff;
+        }
+
+        .brand span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            font-size: 0.92rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2.5rem 1rem 2rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            background: rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.1rem);
+            line-height: 1.15;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 1.8rem;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.72rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .honesty-banner {
+            margin: 1.5rem 0 2.5rem;
+            padding: 1.4rem 1.6rem;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            border-left: 4px solid var(--gold);
+        }
+
+        .honesty-banner h2 {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .honesty-banner p {
+            color: var(--text-main);
+            font-size: 0.98rem;
+        }
+
+        section {
+            margin-top: 3rem;
+        }
+
+        section h2 {
+            font-size: 1.65rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        section h3 {
+            font-size: 1.15rem;
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+        }
+
+        .lead {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .pie-bar {
+            display: flex;
+            height: 22px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 1.2rem 0 0.8rem;
+            border: 1px solid var(--border);
+        }
+
+        .pie-visible { width: 5%; background: var(--cyan); }
+        .pie-dm { width: 27%; background: var(--violet); }
+        .pie-de { width: 68%; background: #1e293b; }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.4rem;
+        }
+
+        .tier-card {
+            border-radius: 16px;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .tier-a { border-top: 4px solid var(--emerald); }
+        .tier-b { border-top: 4px solid var(--gold); }
+        .tier-c { border-top: 4px solid var(--rose); }
+
+        .badge {
+            display: inline-block;
+            width: fit-content;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .badge-a { background: rgba(52, 211, 153, 0.14); color: var(--emerald); }
+        .badge-b { background: rgba(251, 191, 36, 0.14); color: var(--gold); }
+        .badge-c { background: rgba(251, 113, 133, 0.14); color: var(--rose); }
+
+        .tier-card ul, .card ul {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .tier-card li, .card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .stream-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan);
+            margin-bottom: 0.35rem;
+        }
+
+        .diagram-wrap {
+            margin-top: 1.2rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.2rem;
+            overflow-x: auto;
+        }
+
+        .diagram-wrap svg {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            height: auto;
+        }
+
+        details {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #fff;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::after {
+            content: "+";
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--cyan);
+            font-size: 1.2rem;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            margin-top: 0.75rem;
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86em;
+            background: rgba(148, 163, 184, 0.12);
+            padding: 0.12rem 0.38rem;
+            border-radius: 5px;
+            color: #e2e8f0;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">DARKMATTER<span>K3</span>@HOME</div>
+            <nav class="nav-links">
+                <a href="#idee">L'idée simple</a>
+                <a href="#tiers">Preuves A / B / C</a>
+                <a href="#streams">3 Volets</a>
+                <a href="#gardefous">Garde-fous</a>
+                <a href="#faq">FAQ</a>
+                <a href="index.html">Visualiseur 3D ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="margin-top: 0;">
+            <div class="eyebrow">Guide de vulgarisation · Science Ouverte · Décembre 2026</div>
+            <h1>Explorer le secteur sombre de l'Univers par la géométrie… et la rigueur</h1>
+            <p>
+                Comment un programme de recherche ouverte combine des <strong>preuves mathématiques vérifiées par ordinateur (Lean 4)</strong>,
+                de la géométrie des <strong>surfaces K3</strong> et des tests astrophysiques falsifiables — en séparant clairement ce qui est prouvé de ce qui reste une hypothèse.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#tiers">Voir ce qui est prouvé vs hypothétique</a>
+                <a class="btn btn-secondary" href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VULGARISATION.md" target="_blank" rel="noopener">Version Markdown sur GitHub</a>
+                <a class="btn btn-secondary" href="index.html">Ouvrir le démonstrateur 3D</a>
+            </div>
+        </section>
+
+        <div class="honesty-banner">
+            <h2>⚠️ Encadré d'honnêteté scientifique — à lire avant tout</h2>
+            <p>
+                <strong>Aucune découverte physique de matière noire ou d'énergie noire n'est revendiquée à ce jour.</strong>
+                Les résultats établis du programme sont aujourd'hui d'ordre <strong>mathématique</strong> (théorèmes certifiés en Lean 4 et certificats symboliques)
+                et <strong>méthodologique</strong> (calibrations numériques et audits de littérature). La tentative de relier directement nos surfaces K3
+                à une prédiction cosmologique chiffrée est actuellement bloquée sur trois obstacles documentés (branche <code>F5b</code>, voir <code>NO_PREDICTION_BRANCH.md</code>).
+            </p>
+        </div>
+
+        <section id="idee">
+            <h2>1. Le mystère des 95 % invisibles &amp; l'origami cosmique</h2>
+            <div class="card">
+                <h3>Pourquoi cherche-t-on encore la matière noire et l'énergie noire ?</h3>
+                <p style="color: var(--text-muted); margin-top: 0.4rem;">
+                    Toute la matière ordinaire que nous connaissons — atomes, étoiles, planètes, gaz — ne représente qu'environ <strong>5 %</strong>
+                    du budget énergétique de l'Univers. Le reste se partage entre la <strong>matière noire</strong> (~27 %), qui façonne la toile cosmique
+                    et maintient les galaxies, et l'<strong>énergie noire</strong> (~68 %), liée à l'expansion accélérée du cosmos.
+                </p>
+                <div class="pie-bar" role="img" aria-label="Répartition énergétique de l'Univers : 5% matière ordinaire, 27% matière noire, 68% énergie noire">
+                    <div class="pie-visible" title="Matière ordinaire (~5%)"></div>
+                    <div class="pie-dm" title="Matière noire (~27%)"></div>
+                    <div class="pie-de" title="Énergie noire (~68%)"></div>
+                </div>
+                <div class="legend">
+                    <span><span class="dot" style="background: var(--cyan);"></span><strong>~5 %</strong> Matière ordinaire</span>
+                    <span><span class="dot" style="background: var(--violet);"></span><strong>~27 %</strong> Matière noire</span>
+                    <span><span class="dot" style="background: #475569;"></span><strong>~68 %</strong> Énergie noire</span>
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-top: 1.2rem;">
+                <div class="card">
+                    <h3>Qu'est-ce qu'une surface K3 ?</h3>
+                    <p style="color: var(--text-muted);">
+                        Imaginez un <strong>origami mathématique d'une symétrie parfaite</strong>. Une surface K3 est une forme géométrique fermée
+                        de dimension complexe 2 (soit 4 dimensions réelles), centrale en géométrie algébrique et en physique théorique (théorie F / cordes).
+                        Vue de loin, elle est invisible à nos yeux — comme la section circulaire d'un câble électrique vu de très loin — mais sa géométrie interne
+                        obéit à des équations différentielles très précises (équations de Picard–Fuchs).
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>L'hypothèse « double échelle » (Tier C)</h3>
+                    <p style="color: var(--text-muted);">
+                        Notre programme explore la <strong>conjecture</strong> qu'une famille précise de surfaces K3 (issues des suites de Cooper
+                        <code>s₇</code> → <strong>X₃</strong> et <code>s₁₀</code> → <strong>X₄</strong>) et leurs courbes elliptiques associées pourraient inspirer un cadre
+                        à deux échelles : cosmologique (vide global) et galactique (halos locaux). <strong>Principe clé :</strong> une élégance mathématique ne prouve rien
+                        en physique tant qu'elle ne produit pas une prédiction chiffrée testable face aux télescopes.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tiers">
+            <h2>2. L'échelle de vérité en 3 niveaux (Tier A / B / C)</h2>
+            <p class="lead">
+                Chaque énoncé du projet est étiqueté selon son niveau de preuve réel, afin de ne jamais mélanger un théorème vérifié avec une spéculation physique.
+            </p>
+            <div class="grid-3">
+                <div class="tier-card tier-a">
+                    <span class="badge badge-a">TIER A · ÉTABLI</span>
+                    <h3>Mathématiques &amp; calibrations certifiées</h3>
+                    <ul>
+                        <li>Identités d'opérateurs symétriques-carrés <code>L₃ = Sym²(L₂)</code> pour <code>s₇</code> et <code>s₁₀</code> vérifiées par le noyau <strong>Lean 4</strong> (zéro <code>sorry</code>).</li>
+                        <li>Identification symbolique des surfaces K3 singulières <strong>X₃</strong> et <strong>X₄</strong> et de leurs réseaux de Shioda–Inose.</li>
+                        <li>Calibrations numériques sur la chaîne d'Aubry–André (<code>E1/E1b</code>) validées à mieux que <code>10⁻¹¹</code>, avec contrôles négatifs aléatoires qui échouent comme attendu.</li>
+                    </ul>
+                </div>
+
+                <div class="tier-card tier-b">
+                    <span class="badge badge-b">TIER B · VÉRIFIABLE</span>
+                    <h3>Sélection &amp; fenêtres observationnelles</h3>
+                    <ul>
+                        <li>Critères géométriques gelés à l'avance (<code>K3_CRITERIA.md</code>) pour classer les candidats sans biais.</li>
+                        <li>Audit Phase 0 (<code>WP-E6 v2</code>) sur la matière noire floue mixte (<code>f &lt; 1</code>, forêt Lyman-α) : <strong>152 à 182 cellules</strong> restent décisives et ouvertes dans la littérature.</li>
+                        <li>Balayage synthétique complet sur 56 cellules validant la règle de reproductibilité d'optimisation (<code>E-B+R</code>).</li>
+                    </ul>
+                </div>
+
+                <div class="tier-card tier-c">
+                    <span class="badge badge-c">TIER C · HYPOTHÈSE</span>
+                    <h3>Physique cosmologique (non prouvée)</h3>
+                    <ul>
+                        <li>Aucun observable de matière noire ou d'énergie noire n'est aujourd'hui déduit des surfaces K3.</li>
+                        <li>La piste flux/tadpole (<code>S3-00b</code>) a rencontré <strong>3 blocages indépendants</strong>, déclenchant l'arrêt prévu (branche <strong>F5b</strong>).</li>
+                        <li>Les anciens rapports basés sur des simulations (50M galaxies sur GPU T4) sont explicitement recadrés en <strong>Preuves de Concept logicielles</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="streams">
+            <h2>3. Une architecture en 3 volets qui se contrôlent mutuellement</h2>
+            <p class="lead">
+                Au lieu d'un bloc monolithique, le programme sépare la démonstration formelle, la sélection des candidats et les tests sur données astronomiques.
+            </p>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="stream-num">STREAM 1 · THÉORIE</div>
+                    <h3>Preuves formelles (Lean 4)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Vérifie chaque étape algébrique dans un assistant de preuve informatique : impossible de laisser passer une approximation ou un saut logique non justifié.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="stream-num">STREAM 2 · SÉLECTION</div>
+                    <h3>AutoEvolve &amp; critères gelés</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Évalue les surfaces K3 candidates contre une grille de critères publics figés avant le lancement, avec certificats reproductibles.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="stream-num">STREAM 3 · EXPÉRIMENTATION</div>
+                    <h3>DarkMatterK3@Home</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Prépare les pipelines de test, les banques de simulations nulles et les comparaisons pré-enregistrées sur catalogues publics (SDSS, DESI, Euclid).
+                    </p>
+                </div>
+            </div>
+
+            <div class="diagram-wrap" aria-label="Schéma des flux entre Stream 1, Stream 2 et Stream 3">
+                <svg viewBox="0 0 860 175" width="860" height="175" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+                        </marker>
+                    </defs>
+                    <rect x="20" y="25" width="230" height="115" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                    <text x="135" y="55" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">STREAM 1 · LEAN 4</text>
+                    <text x="135" y="82" fill="#ffffff" font-family="Outfit, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Mathématiques certifiées</text>
+                    <text x="135" y="106" fill="#94a3b8" font-family="Outfit, sans-serif" font-size="12.5" text-anchor="middle">Identités exactes · Zéro sorry</text>
+
+                    <rect x="315" y="25" width="230" height="115" rx="14" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                    <text x="430" y="55" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">STREAM 2 · SÉLECTION</text>
+                    <text x="430" y="82" fill="#ffffff" font-family="Outfit, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Surfaces K3 (X₃, X₄)</text>
+                    <text x="430" y="106" fill="#94a3b8" font-family="Outfit, sans-serif" font-size="12.5" text-anchor="middle">Critères gelés · Certificats JSON</text>
+
+                    <rect x="610" y="25" width="230" height="115" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+                    <text x="725" y="55" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">STREAM 3 · EXPÉRIMENTATION</text>
+                    <text x="725" y="82" fill="#ffffff" font-family="Outfit, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Confrontation au ciel</text>
+                    <text x="725" y="106" fill="#94a3b8" font-family="Outfit, sans-serif" font-size="12.5" text-anchor="middle">Pré-enregistrement · Contrôles nuls</text>
+
+                    <line x1="250" y1="82" x2="310" y2="82" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+                    <line x1="545" y1="82" x2="605" y2="82" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+                    <text x="280" y="70" fill="#94a3b8" font-family="Outfit, sans-serif" font-size="11" text-anchor="middle">Preuves</text>
+                    <text x="575" y="70" fill="#94a3b8" font-family="Outfit, sans-serif" font-size="11" text-anchor="middle">Si pont EFT</text>
+                    <text x="575" y="102" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle">(bloqué F5b)</text>
+                </svg>
+            </div>
+        </section>
+
+        <section id="gardefous">
+            <h2>4. Des garde-fous automatisés contre le biais de confirmation</h2>
+            <p class="lead">
+                En recherche scientifique, il est facile de se tromper soi-même. Nous avons transformé les bonnes pratiques épistémiques en vérifications automatiques exécutées à chaque mise à jour du code :
+            </p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🛡️ Garde-fous Markdown &amp; LaTeX</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Les scripts <code>scripts/check_tier_language.py</code> et <code>tools/scientific_guardrail.py</code> bloquent automatiquement
+                        toute tentative de présenter une simulation ou une conjecture Tier C comme une découverte physique établie.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>📓 Journal de réglages &amp; divulgation (F6)</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Tout changement de paramètre après ouverture des données est tracé dans <code>TUNING_LOG.md</code> (vérifié en CI),
+                        et chaque erreur algébrique détectée par machine (comme <code>F6</code>) est publiée ouvertement dans le dépôt.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2>5. Questions fréquentes</h2>
+            <details open>
+                <summary>Avez-vous découvert la nature de la matière noire ?</summary>
+                <p>
+                    <strong>Non.</strong> À ce jour, seuls les résultats mathématiques (Lean 4 et certificats symboliques) et les calibrations numériques sont établis.
+                    La partie physique reste une hypothèse ouverte et non démontrée.
+                </p>
+            </details>
+            <details>
+                <summary>Pourquoi publier aussi les blocages (F5b) et les erreurs corrigées (F6) ?</summary>
+                <p>
+                    Parce que c'est le principe même de la méthode scientifique : définir ses critères d'échec à l'avance évite de « raconter une histoire » après coup.
+                    Documenter clairement une impasse fait gagner du temps à toute la communauté et renforce la valeur des résultats qui, eux, résistent à tous les tests.
+                </p>
+            </details>
+            <details>
+                <summary>Quel est le rôle du démonstrateur 3D interactif (« Cosmic Loom ») ?</summary>
+                <p>
+                    C'est un outil pédagogique et technique permettant de visualiser des secteurs galactiques en 3D dans un navigateur et de tester l'architecture
+                    de calcul distribué. Il est explicitement classé comme bac à sable exploratoire, distinct des notes scientifiques formelles.
+                </p>
+            </details>
+            <details>
+                <summary>Comment suivre ou contribuer au projet ?</summary>
+                <p>
+                    Tous les codes, preuves, certificats et notes sont publics sur
+                    <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io" target="_blank" rel="noopener">GitHub</a>.
+                    Vous pouvez lire la charte <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VISION.md" target="_blank" rel="noopener">VISION.md</a>,
+                    consulter la note de statut <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/papers/stream3_status_note_2026_10_08.pdf" target="_blank" rel="noopener">Stream 3 (PDF)</a>,
+                    ou ouvrir une issue pour proposer une relecture critique.
+                </p>
+            </details>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html">Visualiseur 3D</a>
+                <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VULGARISATION.md" target="_blank" rel="noopener">VULGARISATION.md</a>
+                <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VISION.md" target="_blank" rel="noopener">VISION.md</a>
+                <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/NO_PREDICTION_BRANCH.md" target="_blank" rel="noopener">NO_PREDICTION_BRANCH.md</a>
+                <a href="https://github.com/xaviercallens/DarkMatterK3-Home.github.io" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p>© 2026 DarkMatterK3@Home · SocrateAI Open Science Program — Transparence épistémique Tier A / B / C</p>
+        </footer>
+    </main>
+</body>
+</html>

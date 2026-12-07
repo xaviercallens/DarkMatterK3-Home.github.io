@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p dist
           cp index.html dist/
+          cp vulgarisation.html dist/
           cp style.css dist/
           cp app.js dist/
           cp dual_scale_dashboard.html dist/

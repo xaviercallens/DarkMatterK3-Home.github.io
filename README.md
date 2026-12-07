@@ -5,6 +5,8 @@ DarkMatterK3@Home is a planetary-scale distributed computing project aiming to p
 
 By crowdsourcing dormant compute power across standard web browsers and high-performance native computers, we are building a decentralized, elastic supercomputer to hunt for the topological signatures of Dark Energy and Chameleon Gravitino knots.
 
+> 📖 **Guide de vulgarisation (FR / grand public) :** [`VULGARISATION.md`](VULGARISATION.md) · **Version web illustrée :** [https://darkmatter.socrate-ai-lab.com/vulgarisation.html](https://darkmatter.socrate-ai-lab.com/vulgarisation.html)
+
 ---
 
 ## ⚠️ Scientific status — read before citing any result (updated 2026-07-25)

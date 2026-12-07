@@ -66,39 +66,31 @@ t = FallbackDict(
 st.title(t["title"])
 st.markdown(f"**{t['subtitle']}**")
 
-# --- INTRODUCTION & SCIENTIFIC COLLABORATION CALL (Zebroloss, Hugo Risoir & Astro Passionates) ---
+# --- INTRODUCTION & SCIENTIFIC OUTREACH (Honest Epistemic Framing) ---
 with st.container():
     if selected_language == "Français":
         st.info(
-            "### 🌌 Rejoignez la Frontière de l'Astrophysique : Appel aux Passionnés d'Astronomie\n\n"
-            "Bienvenue dans l'aventure **DarkMatterK3@Home** ! Nous unissons la passion de l'astronomie et la puissance du calcul distribué pour lever le voile sur le plus grand mystère de notre univers : la matière noire et l'énergie noire.\n\n"
-            "#### 🔬 Notre Théorie en Termes Simples\n"
-            "Imaginez l'espace-temps comme un **miroir plié ou froissé très complexe** (une variété mathématique appelée *variété de K3*). "
-            "La théorie que nous cherchons à vérifier conjecture que la matière noire n'est pas juste une particule fantôme passive, mais une distorsion ondulatoire active de cette topologie. "
-            "Si cette hypothèse est correcte, elle doit créer une **brisure de symétrie mesurable** entre la lumière qui interagit normalement et les forces gravitationnelles cachées de l'univers (modélisée par nos deux tenseurs de diffusion, $S_{12}$ et $S_{21}$).\n\n"
-            "**Comment le prouver ?** Vos ordinateurs (CPU et GPU) analysent les micro-déformations de la lumière de millions de galaxies lointaines capturées par les télescopes spatiaux **Euclid** et **SDSS**. En calculant l'asymétrie $\\Delta = |S_{12} - S_{21}|$ sur ces données réelles, vos machines vérifient si ces nœuds de matière noire plissés existent réellement.\n\n"
-            "#### 🤝 L'Alliance de la Vulgarisation : Zebroloss & Hugo Risoir\n"
-            "Pour réussir, la science a besoin de la force du collectif ! C'est pourquoi nous lançons un appel vibrant à des esprits brillants et influenceurs scientifiques hors pair :\n"
-            "- **Zebroloss (et son armée de hackers cosmiques)** : Votre génie technique et votre capacité à fédérer une communauté de bidouilleurs de haut vol est la clé pour concevoir des scripts d'optimisation optimisés pour toutes les architectures de puces.\n"
-            "- **Hugo Risoir (et sa brigade de passionnés d'espace)** : Votre talent inégalé pour raconter les mystères du cosmos peut inspirer des milliers d'astronomes amateurs et d'esprits curieux à faire don de leurs cycles CPU/GPU inutilisés pour de la recherche fondamentale.\n"
-            "- **Vos Communautés (Squad Zebroloss vs Squad Risoir)** : Un classement amical (Leaderboard) est intégré pour mesurer en temps réel la puissance de calcul fournie par chaque guilde. Qui cartographiera le plus grand nombre de secteurs de l'univers ?\n\n"
-            "✨ **Astro-passionnés, astronomes amateurs, ou simples curieux de l'espace** : que vous ayez une simple console de jeu, un vieux PC portable ou une station de calcul haut de gamme, chaque milliseconde de calcul que vous donnez nous rapproche d'un prix Nobel potentiel. Rejoignez notre pool de calcul fédéré en visitant simplement ce site !"
+            "### 🌌 Comprendre DarkMatterK3@Home en termes simples\n\n"
+            "Bienvenue dans le démonstrateur interactif **DarkMatterK3@Home** ! Ce programme de science ouverte explore une **hypothèse géométrique** "
+            "(statut **Tier C**, non démontrée) autour des **surfaces K3** et des **preuves formelles en Lean 4**.\n\n"
+            "#### 🔬 L'idée en une image\n"
+            "Imaginez l'espace-temps muni de dimensions microscopiques pliées comme un **origami mathématique de haute précision** (une *surface K3*). "
+            "Nous séparons strictement :\n"
+            "- **Tier A (Établi en maths)** : identités d'opérateurs symétriques-carrés ($L_3 = \\mathrm{Sym}^2(L_2)$) certifiées en **Lean 4** (zéro `sorry`), surfaces singulières $X_3$ / $X_4$ et calibrations numériques.\n"
+            "- **Tier C (Hypothèse physique ouverte)** : aucune découverte de matière noire ou d'énergie noire n'est revendiquée à ce jour ; le pont théorique direct vers des observables cosmologiques est documenté comme bloqué (`F5b`, voir `NO_PREDICTION_BRANCH.md`).\n\n"
+            "📖 **Lire le guide complet de vulgarisation :** [darkmatter.socrate-ai-lab.com/vulgarisation.html](https://darkmatter.socrate-ai-lab.com/vulgarisation.html) "
+            "· [VULGARISATION.md sur GitHub](https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VULGARISATION.md)"
         )
     else:
         st.info(
-            "### 🌌 Join the Frontiers of Astrophysics: A Call to All Astronomy Enthusiasts\n\n"
-            "Welcome to **DarkMatterK3@Home**! We are merging the passion of space observation with the power of citizen-led distributed computing to unveil the greatest secret of our cosmos: dark matter and dark energy duality.\n\n"
-            "#### 🔬 Our Conjecture in Simple Terms\n"
-            "Imagine space-time as an **intricately folded or crumpled mirror** (a mathematical topology called a *K3 surface*).\n\n"
-            "The theory we are seeking to verify conjectures that dark matter is not just an elusive ghost particle, but an active wave-like twisting of space-time itself. "
-            "If this hypothesis is correct, it must cause a **measurable symmetry-breaking** between visible light and hidden cosmic forces (represented by our scattering tensors, $S_{12}$ and $S_{21}$).\n\n"
-            "**How do we prove this?** Your computers (CPU and GPU) analyze the micro-distortions in light from millions of distant galaxies observed by the **Euclid space telescope** and the **SDSS sky survey**. By calculating the asymmetry $\\Delta = |S_{12} - S_{21}|$ on this real observational data, your hardware verifies if the folded dark matter nodes actually exist.\n\n"
-            "#### 🤝 A Collaborative Mission: Calling Zebroloss & Hugo Risoir\n"
-            "To succeed, science needs the power of the crowd! We are launching a special appeal to outstanding scientific communicators and tech advocates:\n"
-            "- **Zebroloss (and his army of cosmic hackers)**: Your technical ingenuity and ability to inspire an active, hands-on community is the key to building and optimizing lightweight computation scripts for all client-side hardware.\n"
-            "- **Hugo Risoir (and his brigade of space lovers)**: Your unmatched talent for telling the stories of the cosmos can inspire thousands of amateur astronomers to donate their idle computer cycles to fundamental physics research.\n"
-            "- **Your Communities (Squad Zebroloss vs Squad Risoir)**: An interactive leaderboard is integrated so your squads can compete to see who maps the most cosmic sectors!\n\n"
-            "✨ **Astronomy enthusiasts, space lovers, and tech hobbyists**: whether you have a basic laptop, a home console, or a high-end gaming station, every single computation cycle you contribute moves us closer to a historic astronomical discovery. Join our federated pool simply by keeping this page open!"
+            "### 🌌 Understanding DarkMatterK3@Home in Plain Terms\n\n"
+            "Welcome to the **DarkMatterK3@Home** interactive sandbox! This open-science program explores a **geometric conjecture** "
+            "(**Tier C**, unverified) connecting **K3 surfaces**, **Lean 4 formal proofs**, and falsifiable astrophysical tests.\n\n"
+            "#### 🔬 Honest Epistemic Status\n"
+            "- **Tier A (Established math):** symmetric-square identities ($L_3 = \\mathrm{Sym}^2(L_2)$) kernel-verified in **Lean 4** (zero `sorry`), singular K3 surfaces $X_3$ / $X_4$, and numerical calibrations.\n"
+            "- **Tier C (Open physical conjecture):** no dark-matter or dark-energy discovery is claimed today; the direct flux/tadpole bridge is documented as blocked (`F5b`, see `NO_PREDICTION_BRANCH.md`).\n\n"
+            "📖 **Read the illustrated public explainer (FR):** [darkmatter.socrate-ai-lab.com/vulgarisation.html](https://darkmatter.socrate-ai-lab.com/vulgarisation.html) "
+            "· [VULGARISATION.md on GitHub](https://github.com/xaviercallens/DarkMatterK3-Home.github.io/blob/main/VULGARISATION.md)"
         )
 
 # Vérification du GPU NVIDIA
