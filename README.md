@@ -15,9 +15,15 @@ The mathematical and the physical halves of this project are at very different e
 levels, and the gap widened in a documented way on 2026-07-25.
 
 **What is established (Tier A/B).** The symmetric-square operator identity L₃ = Sym²(L₂) for
-cooper_s7 / cooper_s10 is kernel-verified in Lean 4 with no `sorry` and no custom axiom. The
-Kodaira fibre classification and the Shioda–Tate lattice computation (ρ=4, T=18) are exact
-symbolic results with committed certificates. These stand on their own merits.
+cooper_s7 / cooper_s10 is kernel-verified in Lean 4 with no `sorry` and no custom axiom. This stands
+on its own merits.
+
+**Retracted (not established).** The Kodaira fibre classification and the Shioda–Tate lattice
+result (ρ=4, T=18), previously listed here as established, are **retracted** in the source
+repository: see `PREDICTION.md` of
+[SocrateAI-Scientific-Agora-K3-DarkMatter](https://github.com/xaviercallens/SocrateAI-Scientific-Agora-K3-DarkMatter/blob/main/PREDICTION.md)
+(`FALSE, RETRACTED`; ρ=4/T=18 traced to a hard-coded `components=2`; E-007 retracted all Kodaira
+classification). Do not cite it.
 
 **What is not established (Tier C).** No physical prediction currently follows from that
 geometry. Work package S3-00b attempted the F-theory flux/tadpole construction needed to turn
